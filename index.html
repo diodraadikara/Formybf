@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My BF</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f7f2f5;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    /* Frame utama seukuran layar mobile */
+    .web-frame {
+      position: relative;
+      width: 100%;
+      max-width: 375px;
+      height: 812px;
+      max-height: 90vh;
+      border-radius: 36px;
+      border: 10px solid #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    /* Gaya dasar setiap slide */
+    .slide {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      text-align: left;
+      padding: 36px 56px;
+      overflow-y: auto;
+      gap: 16px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Animasi masuk yang lembut untuk seluruh slide */
+.slide.aktif {
+  display: flex;
+  animation: fadeSlide 0.55s ease forwards;
+}
+
+/* Efek muncul perlahan untuk isi teks & tombol di dalam slide */
+.slide.aktif h1,
+.slide.aktif h2,
+.slide.aktif h3,
+.slide.aktif p,
+.slide.aktif .btn-next-awal {
+  animation: munculNaik 0.6s ease both;
+}
+
+/* Jeda kecil supaya teks muncul berurutan dengan halus */
+.slide.aktif p:nth-of-type(2) {
+  animation-delay: 0.12s;
+}
+
+.slide.aktif p:nth-of-type(3) {
+  animation-delay: 0.24s;
+}
+
+.slide.aktif p:nth-of-type(4),
+.slide.aktif .btn-next-awal {
+  animation-delay: 0.34s;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes munculNaik {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    .slide h1 {
+      font-size: 24px;
+      line-height: 1.35;
+    }
+
+    .slide h2 {
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .slide h3 {
+      font-size: 16px;
+      font-weight: normal;
+      line-height: 1.5;
+    }
+
+    .slide p {
+      font-size: 15px;
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .slide .kutipan-penulis {
+      font-size: 13px;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    /* Background foto per slide (sesuaikan ekstensi .jpg/.png jika berbeda) */
+    .slide-1 {
+      background-image: linear-gradient(rgba(255, 192, 203, 0.45), rgba(255, 192, 203, 0.45)), url("foto 1.jpg");
+      color: #4a1c28;
+      align-items: center;
+      text-align: center;
+    }
+
+    .slide-2 {
+      background-image: linear-gradient(rgba(16, 50, 71, 0.5), rgba(16, 50, 71, 0.5)), url("foto 2.jpg");
+      color: #ffffff;
+    }
+
+    .slide-3 {
+      background-image: linear-gradient(rgba(0, 31, 63, 0.58), rgba(0, 31, 63, 0.58)), url("foto 3.jpg");
+      color: #f0f4f8;
+    }
+
+    .slide-4 {
+      background-image: linear-gradient(rgba(27, 67, 50, 0.52), rgba(27, 67, 50, 0.52)), url("foto 4.jpg");
+      color: #ffffff;
+    }
+
+    .slide-5 {
+      background-image: linear-gradient(rgba(20, 20, 20, 0.55), rgba(20, 20, 20, 0.55)), url("foto 5.jpg");
+      color: #ffffff;
+    }
+
+    /* Tombol "next" di slide pertama */
+    .btn-next-awal {
+      margin-top: 8px;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #4a1c28;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-next-awal:active {
+      transform: scale(0.95);
+    }
+
+    /* Tombol bulat kecil kiri & kanan (< dan >) untuk slide 2 sampai 5 */
+    .nav-bulat {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #333333;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      z-index: 10;
+    }
+
+    .nav-bulat:hover {
+      background-color: #ffffff;
+    }
+
+    .nav-bulat:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    .nav-kiri {
+      left: 12px;
+    }
+
+    .nav-kanan {
+      right: 12px;
+    }
+
+    .nav-bulat.tampil {
+      display: flex;
+    }
+
+    .nav-bulat:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+      }
+
+      .web-frame {
+        max-width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Elemen audio: ganti src dengan nama file lagumu atau URL audio -->
+  <audio id="laguWeb" src="lagu.mp3" loop></audio>
+
+  <div class="web-frame">
+    <!-- Slide 1: foto 1 -->
+    <section class="slide slide-1 aktif">
+      <h1>Hai sayang!<br>Aku buat ini buat kamu!</h1>
+      <h3>Click di bawah sini ya...</h3>
+      <button id="btnStart" class="btn-next-awal">next &lt;3</button>
+    </section>
+
+    <!-- Slide 2: foto 2 -->
+    <section class="slide slide-2">
+      <h1>hai sayang,</h1>
+      <p>I love you, maaf ya kalau selama ini aku nyebelin, mood mood-an, maaf kalau aku sering bikin kamu ovt, cemburu, maaf kalau aku sempat nyerah, tapi sebenernya aku ga mau pisah sama kamu,</p>
+      <p>memang saat itu rasanya sempat mudar, tapi aku masih mau ngelanjutin semuanya, aku sayang banget sama kamu, stay sama aku terus ya, jangan biarin ego kita ngancurin ini lagi ya sayang?.</p>
+    </section>
+
+    <!-- Slide 3: foto 3 -->
+    <section class="slide slide-3">
+      <h2>Aku memang belum sempurna,</h2>
+      <p>tapi aku akan selalu coba jadi yang terbaik buat kamu, aku akan selalu ada buat kamu, saat kamu senang, sedih apapun itu, kamu ga cengeng cuma karena kamu sering nangis di depan kamu, itu wajar, tandanya kamu jujur sama perasaan kamu,</p>
+      <p>misalnya nanti kamu butuh tempat pulang, aku akan selalu ada, aku akan selalu percaya sama kamu kalau kamu bisa jadi apa yang kamu impikan, I love you baby.</p>
+    </section>
+
+    <!-- Slide 4: foto 4 -->
+    <section class="slide slide-4">
+      <p>𝓪𝓴𝓾 𝓲𝓷𝓰𝓲𝓷 𝓶𝓮𝓷𝓬𝓲𝓷𝓽𝓪𝓲𝓶𝓾 𝓼𝓮𝓬𝓪𝓻𝓪 𝓼𝓮𝓭𝓮𝓻𝓱𝓪𝓷𝓪, 𝓭𝓮𝓷𝓰𝓪𝓷 𝓴𝓪𝓽𝓪 𝔂𝓪𝓷𝓰 𝓽𝓪𝓴 𝓼𝓮𝓶𝓹𝓪𝓽 𝓭𝓲 𝓾𝓬𝓪𝓹𝓴𝓪𝓷 𝓴𝓪𝔂𝓾 𝓴𝓮𝓹𝓪𝓭𝓪 𝓪𝓹𝓲 𝔂𝓪𝓷𝓰 𝓽𝓮𝓵𝓪𝓱 𝓶𝓮𝓷𝓳𝓪𝓭𝓲𝓴𝓪𝓷𝓷𝔂𝓪 𝓪𝓫𝓾</p>
+      <p>𝓪𝓴𝓾 𝓲𝓷𝓰𝓲𝓷 𝓶𝓮𝓷𝓬𝓲𝓷𝓽𝓪𝓲𝓶𝓾 𝓭𝓮𝓷𝓰𝓪𝓷 𝓼𝓮𝓭𝓮𝓻𝓱𝓪𝓷𝓪, 𝓭𝓮𝓷𝓰𝓪𝓷 𝓲𝓼𝔂𝓪𝓻𝓪𝓽 𝔂𝓪𝓷𝓰 𝓽𝓪𝓴 𝓼𝓮𝓶𝓹𝓪𝓽 𝓭𝓲𝓼𝓪𝓶𝓹𝓪𝓲𝓴𝓪𝓷 𝓪𝔀𝓪𝓷 𝓴𝓮𝓹𝓪𝓭𝓪 𝓱𝓾𝓳𝓪𝓷 𝔂𝓪𝓷𝓰 𝓶𝓮𝓷𝓳𝓪𝓭𝓲𝓴𝓪𝓷𝓷𝔂𝓪 𝓽𝓲𝓪𝓭𝓪.</p>
+      <p class="kutipan-penulis">Sapardi Djoko Damono, 1989</p>
+    </section>
+
+    <!-- Slide 5: foto 5 -->
+    <section class="slide slide-5">
+      <p>kalau nanti kita udah ldr aku akan selalu jadi 𝓶𝓪𝓽𝓪𝓱𝓪𝓻𝓲, yang mungkin 𝓹𝓮𝓻𝓰𝓲 saat malam 𝓽𝓪𝓹𝓲 selalu 𝓫𝓮𝓻𝓳𝓪𝓷𝓳𝓲 𝓹𝓪𝓭𝓪 𝓵𝓪𝓷𝓰𝓲𝓽 𝓾𝓷𝓽𝓾𝓴 𝓼𝓮𝓵𝓪𝓵𝓾 𝓴𝓮𝓶𝓫𝓪𝓵𝓲,</p>
+      <p>aku nulisnya sambil vc sama kamu hahaha, muka kamu kyk lagi mikir "gua salah apa lagi yak" hahaha, gapapa sayang, aku lagi buat ini buat kamu hahahaha</p>
+      <p>semoga di 2027 kita jadi lebih baik, aku yakin. aku bawa kamu ke 2027 dan seterusnya selagi kamu masih memilih aku.</p>
+      <p><b>I love you</b></p>
+    </section>
+
+    <!-- Tombol navigasi bulat kiri & kanan (< / >) -->
+    <button id="btnPrev" class="nav-bulat nav-kiri" aria-label="Halaman sebelumnya">&lt;</button>
+    <button id="btnNext" class="nav-bulat nav-kanan" aria-label="Halaman berikutnya">&gt;</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const btnStart = document.getElementById('btnStart');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const laguWeb = document.getElementById('laguWeb');
+
+    let indexSekarang = 0; // 0 = Slide 1, 4 = Slide 5
+    let laguSudahMulai = false;
+
+    function putarLaguSekali() {
+      if (!laguSudahMulai) {
+        laguWeb.play().catch((err) => {
+          console.log('Audio belum bisa diputar:', err);
+        });
+        laguSudahMulai = true;
+      }
+    }
+
+    function tampilkanSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('aktif', i === index);
+      });
+
+      indexSekarang = index;
+
+      if (indexSekarang === 0) {
+        btnPrev.classList.remove('tampil');
+        btnNext.classList.remove('tampil');
+      } else {
+        btnPrev.classList.add('tampil');
+        btnNext.classList.add('tampil');
+        btnNext.disabled = indexSekarang === slides.length - 1;
+      }
+    }
+
+    document.addEventListener('click', putarLaguSekali, { once: true });
+
+    btnStart.addEventListener('click', () => {
+      putarLaguSekali();
+      tampilkanSlide(1);
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (indexSekarang > 0) {
+        tampilkanSlide(indexSekarang - 1);
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (indexSekarang < slides.length - 1) {
+        tampilkanSlide(indexSekarang + 1);
+      }
+    });
+  </script>
+
+</body>
+</html>
